@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streamdeck-pedalctl"
+dynamic = ["version"]
+description = "Configure the Elgato Stream Deck Pedal on Linux: LED color and per-pedal sensitivity"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Tom Kaminski" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["elgato", "stream deck", "pedal", "hidraw", "udev"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+]
+
+[project.scripts]
+pedalctl = "pedalctl.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "pedalctl.__version__" }
